@@ -49,4 +49,28 @@ public class TestCollections
         NotFound.RandomInit();
         NotFound.Name = $"{NotFound.Name}-notfound";
     }
+
+    public void Add(Monarchy m)
+    {
+        ArgumentNullException.ThrowIfNull(m);
+
+        Col1.AddLast(m);                 // LinkedList<Monarchy>
+        Col2.AddLast(m.ToString());      // LinkedList<string>
+        Col3.Add(m.GetBaseCopy(), m);    // SortedDictionary<Polity, Monarchy>
+        Col4.Add(m.ToString(), m);       // SortedDictionary<string, Monarchy>
+    }
+
+    public bool Remove(Monarchy m)
+    {
+        if (m is null) return false;
+
+        string key = m.ToString();
+
+        bool r1 = Col1.Remove(m);                // по значению (Equals)
+        bool r2 = Col2.Remove(key);              // по значению строки
+        bool r3 = Col3.Remove(m.GetBaseCopy());  // по ключу (CompareTo по Name)
+        bool r4 = Col4.Remove(key);              // по строковому ключу
+
+        return r1 && r2 && r3 && r4;
+    }
 }
