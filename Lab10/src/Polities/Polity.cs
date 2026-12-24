@@ -130,6 +130,7 @@ public class Polity : IInit, IComparable, ICloneable
         Currency = new Currency(other.Currency);   // ГЛУБОКАЯ копия, не other.Currency
     }
 
+    // ДРУГИЕ МЕТОДЫ 
 
     public virtual string GetHeadOfState() => "Без системы правления нет главы государства";
 
@@ -137,6 +138,8 @@ public class Polity : IInit, IComparable, ICloneable
     {
         return "Без системы правления";
     }
+
+    public Polity GetBaseCopy() => new Polity(this);
 
     // ИНИЦИАЛИЗАЦИЯ
 
