@@ -1,8 +1,52 @@
 using System;
+using System.Collections.Generic;
+using Polities;
 
 namespace DataStructuresComparison;
 
 public class TestCollections
 {
 
+    // Коллекция_1<TValue>, Коллекция_1<string>,
+    // Коллекция_2<TKey,TValue>, Коллекция_2<string,TValue>
+    public LinkedList<Monarchy> Col1 { get; } = new();
+    public LinkedList<string> Col2 { get; } = new();
+    public SortedDictionary<Polity, Monarchy> Col3 { get; } = new();
+    public SortedDictionary<string, Monarchy> Col4 { get; } = new();
+
+    // Контрольные элементы для замеров
+    public Monarchy First { get; private set; } = null!;
+    public Monarchy Middle { get; private set; } = null!;
+    public Monarchy Last { get; private set; } = null!;
+    public Monarchy NotFound { get; private set; } = null!;
+    private const int Count = 1000;
+
+    public TestCollections()
+    {
+        for (int i = 0; i < Count; i++)
+        {
+            var m = new Monarchy();
+            m.RandomInit();
+
+            // Гарантируем уникальность имени: индекс уникален,
+            // значит и Name, и ToString(), и ключ Polity — уникальны
+            m.Name = $"{m.Name}-{i}";
+
+            // Заполняем все четыре коллекции одним и тем же элементом
+            Col1.AddLast(m);                 // LinkedList<Monarchy>
+            Col2.AddLast(m.ToString());      // LinkedList<string>
+            Col3.Add(m.GetBaseCopy(), m);        // SortedDictionary<Polity, Monarchy>
+            Col4.Add(m.ToString(), m);       // SortedDictionary<string, Monarchy>
+
+            // Запоминаем контрольные элементы
+            if (i == 0) First = m;
+            if (i == Count / 2) Middle = m;
+            if (i == Count - 1) Last = m;
+        }
+
+        // Элемент, которого нет в коллекциях
+        NotFound = new Monarchy();
+        NotFound.RandomInit();
+        NotFound.Name = $"{NotFound.Name}-notfound";
+    }
 }
