@@ -93,9 +93,6 @@ public static class Demo
     private static void ShowSortAndBinary()
     {
 
-        // ==========================================================
-        // БЛОК 1. СОРТИРОВКА И БИНАРНЫЙ ПОИСК
-        // ==========================================================
         Console.WriteLine("========== БЛОК 1. СОРТИРОВКА И БИНАРНЫЙ ПОИСК ==========\n");
 
         // Разные имена и населения — чтобы сортировка по Name и по Population
@@ -175,9 +172,6 @@ public static class Demo
     private static void ShowInitable()
     {
 
-        // ==========================================================
-        // БЛОК 2. IInit[] — группировка по поведению
-        // ==========================================================
         Console.WriteLine("\n========== БЛОК 2. IINIT[] ==========\n");
         Console.WriteLine("IInit задаёт поведение (Init, RandomInit), а не «вид государства».");
         Console.WriteLine("В одном массиве — объекты иерархии Polity и Organization (вне иерархии).");
@@ -212,9 +206,6 @@ public static class Demo
 
     private static void ShowClones()
     {
-        // ==========================================================
-        // БЛОК 3. CLONE / SHALLOWCOPY
-        // ==========================================================
         Console.WriteLine("\n========== БЛОК 3. CLONE / SHALLOWCOPY ==========\n");
 
         Kingdom original = new Kingdom(
