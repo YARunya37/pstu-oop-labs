@@ -231,9 +231,6 @@ public class Polity : IInit, IComparable, ICloneable
             $"[Virtual] Государство: {Name}, Столица: {Capital}, " +
             $"Население: {Population:N0}, Площадь: {Area:N2}");
     }
-
-    // Поверхностное клонирование
-    public Polity ShallowCopy() => (Polity)MemberwiseClone();
     
     // ICOMPARABLE
 
@@ -262,6 +259,9 @@ public class Polity : IInit, IComparable, ICloneable
 
         return clonePolity;
     }
+
+    // Поверхностное клонирование
+    public Polity ShallowCopy() => (Polity)MemberwiseClone();
 
     // Методы object.
 
